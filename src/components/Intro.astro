@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site';
+---
+<section class="intro" aria-labelledby="hero-name">
+  <div class="container spread">
+    <div class="copy">
+      <p class="mono kicker">DevOps &amp; Cloud Engineering</p>
+      <h1 id="hero-name">Garv <em>Gupta</em></h1>
+      <p class="role">Graduate Engineer Trainee at <strong>Wipro Limited</strong></p>
+      <p class="summary">{site.intro}</p>
+      <div class="actions">
+        <a class="btn" href="/projects/">View projects <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="orbit"></div>
+      <div class="photo"><img src="/garv.jpg" alt="Garv Gupta" fetchpriority="high" width="1106" height="1422" /></div>
+    </div>
+    <div class="rail">
+      <span><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{site.location}</span>
+      <a href={site.github}>GitHub ↗</a><a href={site.linkedin}>LinkedIn ↗</a>
+      <a class="scroll mono" href="#direction">Scroll to explore <svg viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</section>
+<style>
+.intro{position:relative;overflow:clip;background:radial-gradient(ellipse 44% 70% at 76% 49%,#26d5bc20,transparent)}
+.intro:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(100deg,transparent 28%,black);pointer-events:none}
+.spread{position:relative;display:grid;grid-template-columns:57% 43%;grid-template-rows:1fr auto;align-items:center;padding-top:var(--nav-h);min-height:clamp(680px,100svh,980px)}
+.copy{padding-block:5rem}
+.kicker,.scroll{letter-spacing:.13em;text-transform:uppercase}
+.kicker{color:var(--accent);display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:38px;height:1px;background:currentColor}
+h1{font-size:min(10.35vw,140px);letter-spacing:-.047em;line-height:1.12;margin:.13em 0 .16em}
+em,strong{color:var(--accent)}
+.role{font-size:clamp(1.12rem,1.68vw,1.5rem);letter-spacing:-.025em;font-weight:500}
+strong{font-weight:560}
+.summary{color:var(--text-dim);max-width:45ch;margin-top:1rem;font-size:clamp(1rem,1.32vw,1.15rem)}
+.actions,.rail,.rail>*{display:flex;align-items:center;gap:.85rem}
+.actions{margin-top:2.1rem;flex-wrap:wrap}
+.visual{width:78%;aspect-ratio:1;position:relative;justify-self:center}
+.photo,.orbit,.visual:before{position:absolute;border-radius:50%}
+.photo{inset:0;background:radial-gradient(ellipse 46% 65% at 50% 42%,white 44%,#b2efe5 85%,#77d4ca);overflow:hidden}
+img{width:100%;height:100%;object-fit:cover;object-position:center 22%;mix-blend-mode:multiply;filter:saturate(.82);transition:transform 1s var(--ease)}
+.visual:hover img{transform:scale(1.045)}
+.orbit{inset:-9%;border:1px solid var(--line-strong)}
+.visual:before{content:"";inset:-4%;border:1px dashed var(--line-strong)}
+.orbit:before,.orbit:after{content:"";position:absolute;top:calc(50% - 5px);left:-5px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.orbit:after{left:auto;right:-5px}
+.rail{grid-column:1/-1;border-top:1px solid var(--line);padding:1.75rem 0;color:var(--text-dim);font-size:.91rem;gap:1.6rem}
+.rail>*{gap:.55rem;text-decoration:none}
+.rail span{padding-right:1.6rem;border-right:1px solid var(--line-strong)}
+.rail svg{width:18px;fill:none;stroke:var(--accent);stroke-width:1.6}
+.scroll{margin-left:auto;font-size:.72rem}
+@media(prefers-reduced-motion:no-preference){
+.orbit{animation:spin 26s linear infinite}
+.copy>*,.visual,.rail{animation:enter 1s var(--ease) backwards}
+h1,.visual{animation-delay:.09s}
+.role,.summary{animation-delay:.18s}
+.actions,.rail{animation-delay:.28s}
+}
+@keyframes spin{from{transform:rotate(-36deg)}to{transform:rotate(324deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:760px){
+.spread{grid-template-columns:1fr;text-align:center;padding-top:calc(var(--nav-h) + 3rem)}
+.visual{grid-row:1;width:min(52vw,260px)}
+.copy{padding:2.7rem 0 2rem}
+h1{font-size:min(18vw,110px)}
+.summary{margin-inline:auto}
+.kicker,.actions,.rail{justify-content:center}
+.actions{margin-top:1.5rem}
+.actions a{padding-inline:1rem;font-size:.9rem}
+.rail{flex-wrap:wrap;gap:1rem;padding:1.2rem 0}
+.rail span{width:100%;justify-content:center;border:0;padding:0}
+.scroll{display:none}
+}
+</style>
+
