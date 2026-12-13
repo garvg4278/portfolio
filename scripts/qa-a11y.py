@@ -1,6 +1,7 @@
 """Runs axe-core (WCAG 2 A/AA rules, including colour contrast) on every page in both themes.
 Needs: npm i -D axe-core, playwright. Run after `npm run build`:  python3 scripts/qa-a11y.py
 Exit code 1 if any violation is found."""
+import os
 import asyncio, functools, http.server, json, pathlib, socketserver, sys, threading
 from playwright.async_api import async_playwright
 
@@ -9,7 +10,7 @@ DIST = root / 'dist'
 AXE = (root / 'node_modules/axe-core/axe.min.js').read_text()
 PORT = 4397
 WIDTHS = [1440, 390]
-pages = sorted('/' + str(p.parent.relative_to(DIST)).strip('.') + '/' if p.parent != DIST else '/' for p in DIST.rglob('index.html'))
+pages = sorted('/' + p.parent.relative_to(DIST).as_posix().strip('.') + '/' if p.parent != DIST else '/' for p in DIST.rglob('index.html'))
 pages = sorted({p.replace('//', '/') for p in pages})
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -21,7 +22,7 @@ async def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     bad = 0; checked = 0
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL"))
         for theme in ('dark', 'light'):
             for w in WIDTHS:
                 ctx = await b.new_context(viewport={'width': w, 'height': 900})

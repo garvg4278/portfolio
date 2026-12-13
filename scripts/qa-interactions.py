@@ -1,5 +1,6 @@
 """Drives the built site in headless Chromium and checks every interactive feature.
 Run after `npm run build`:  python3 scripts/qa-interactions.py   (exit code 1 on any failure)"""
+import os
 import asyncio, functools, http.server, json, pathlib, socketserver, sys, threading
 from playwright.async_api import async_playwright
 
@@ -21,7 +22,7 @@ async def main():
     srv = socketserver.ThreadingTCPServer(('127.0.0.1', PORT), functools.partial(Quiet, directory=str(DIST)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=FLAGS)
+        b = await p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL"), args=FLAGS)
         ctx = await b.new_context(viewport={'width': 1440, 'height': 900}, permissions=['clipboard-read', 'clipboard-write'])
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))

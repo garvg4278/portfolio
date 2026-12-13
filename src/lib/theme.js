@@ -13,4 +13,4 @@ export const nextTheme = (current) => (current === 'light' ? 'dark' : 'light');
 export const toggleLabel = (/** @type {string} */ current) => (current === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
 
 /** Browser UI colour (address bar) for each theme. */
-export const themeColor = (/** @type {string} */ theme) => (theme === 'light' ? '#f5eaec' : '#000000');
+export const themeColor = (/** @type {string} */ theme) => (theme === 'light' ? '#f3f8fa' : '#080f17');

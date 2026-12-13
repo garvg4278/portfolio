@@ -4,11 +4,11 @@ import { env } from '../config/env';
 export const site = {
   name: 'Garv Gupta',
   url: env.siteUrl,
-  headline: 'Computer Science Engineering Graduate | DevOps & Cloud Engineering',
+  headline: 'Graduate Engineer Trainee at Wipro Limited',
   intro:
-    'I graduated with a B.E. in Computer Science Engineering from Chandigarh University in 2026. My current focus is DevOps and cloud engineering, with an interest in Linux, containerization, CI/CD, automation, and reliable software systems.',
+    'I build deployment pipelines, containerize applications and automate the checks that keep releases reliable.',
   description:
-    'Portfolio of Garv Gupta, a 2026 Computer Science Engineering graduate focused on DevOps and cloud engineering: Linux, containers, CI/CD and automation.',
+    'Garv Gupta, Graduate Engineer Trainee at Wipro Limited in Gurugram, Haryana. Explore my DevOps, cloud and backend projects.',
   email: 'garvg4278@gmail.com',
   github: 'https://github.com/garvg4278',
   linkedin: 'https://www.linkedin.com/in/garv-gupta/',
@@ -16,8 +16,7 @@ export const site = {
   formEndpoint: env.formEndpoint,
   year: env.year,
   buildDate: env.buildDate,
-  location: 'Agra, Uttar Pradesh',
-  relocation: 'Willing to work from the office in Gurgaon.',
+  location: 'Gurugram, Haryana',
   nav: [
     { href: '/', label: 'Home' },
     { href: '/about/', label: 'About' },

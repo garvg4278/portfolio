@@ -6,7 +6,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="nav" id="top">
   <div class="nav__bar">
     <a class="brand" href="/" aria-label="Garv Gupta, home">
-      <svg viewBox="0 0 28 22" width="26" height="20" aria-hidden="true"><path d="M3 6 14 1l11 5-11 5Z" fill="#C8B8DB"/><path d="M3 11.5 14 6.5l11 5-11 5Z" fill="#70587C"/><path d="M3 17 14 12l11 5-11 5Z" fill="#502F4C"/></svg>
+      <svg viewBox="0 0 28 22" width="26" height="20" aria-hidden="true"><path d="M3 6 14 1l11 5-11 5Z" fill="#62efd1"/><path d="M3 11.5 14 6.5l11 5-11 5Z" fill="#288b86"/><path d="M3 17 14 12l11 5-11 5Z" fill="#105755"/></svg>
       <span>Garv Gupta</span>
     </a>
     <nav aria-label="Primary" class="nav__links" id="menu">
@@ -15,7 +15,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn--ghost nav__cta" href={site.resume} download>Resume</a>
+      <a class="btn btn--ghost nav__cta" href={site.resume} download>Resume ↓</a>
     </nav>
     <div class="nav__tools">
       <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
@@ -44,14 +44,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .nav__links ul a:hover::after, .nav__links ul a[aria-current='page']::after { transform: scaleX(1); }
   :global(:root[data-theme='light']) .nav { background: color-mix(in srgb, var(--bg) 93%, transparent); }
   .nav__tools { display: flex; align-items: center; gap: 0.5rem; }
-  .theme { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text-dim); transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-med) var(--ease); }
+  .theme { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1px solid var(--line); border-radius: 50%; color: var(--text-dim); transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-med) var(--ease); }
   .theme:hover { color: var(--accent); border-color: var(--accent); transform: rotate(-12deg); }
   .theme__sun { display: none; }
   :global(:root[data-theme='light']) .theme__sun { display: block; }
   :global(:root[data-theme='light']) .theme__moon { display: none; }
   .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
   .nav__cta { min-height: 40px; padding: 0.45rem 1rem; font-size: 0.9rem; }
-  .nav__toggle { display: none; width: 48px; height: 48px; background: none; border: 1px solid var(--line); border-radius: var(--r-sm); position: relative; }
+  .nav__toggle { display: none; width: 48px; height: 48px; background: none; border: 1px solid var(--line); border-radius: 50%; position: relative; }
   .nav__toggle span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--fg); transition: transform var(--t-med) var(--ease), top var(--t-med) var(--ease); }
   .nav__toggle span:first-child { top: 19px; }
   .nav__toggle span:last-child { top: 28px; }

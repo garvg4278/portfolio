@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://garv-gupta-portfolio.bytexl.live/sitemap.xml
+Sitemap: https://garv-gupta-portfolio.pages.dev/sitemap.xml

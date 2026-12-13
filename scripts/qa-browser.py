@@ -16,7 +16,7 @@ FLAGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
-pages = sorted('/' + str(p.parent.relative_to(DIST)).replace('index', '').strip('.') + ('/' if str(p.parent) != str(DIST) else '')
+pages = sorted('/' + p.parent.relative_to(DIST).as_posix().replace('index', '').strip('.') + ('/' if str(p.parent) != str(DIST) else '')
                for p in DIST.rglob('index.html'))
 pages = sorted({('/' if p in ('//', '') else p.replace('//', '/')) for p in pages})
 if (DIST / '404.html').exists(): pages.append('/404.html')
@@ -30,7 +30,7 @@ async def main():
     base = f'http://127.0.0.1:{PORT}'
     titles, descs = {}, {}
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=FLAGS)
+        b = await p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL"), args=FLAGS)
         for w in WIDTHS:
             ctx = await b.new_context(viewport={'width': w, 'height': 900}, has_touch=w < 1024, is_mobile=w < 600)
             await ctx.add_init_script(f"try{{localStorage.setItem('theme','{THEME}')}}catch(e){{}}")

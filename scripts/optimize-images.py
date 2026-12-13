@@ -1,4 +1,4 @@
-"""Regenerates web-ready certificate thumbnails/full images and the profile photo.
+"""Regenerates web-ready certificate thumbnails/full images.
 Usage: python3 scripts/optimize-images.py <folder-with-original-jpgs>
 Originals are NOT shipped in the site; only optimized WebP files are.
 """
@@ -25,6 +25,3 @@ for f, slug in MAP.items():
         c = im.copy(); c.thumbnail((w, w * 2), Image.LANCZOS)
         c.save(f'public/certificates/{slug}-{suffix}.webp', 'WEBP', quality=q, method=6)
     print(slug, im.size)
-p = Image.open(os.path.join(src, 'profile-placeholder.jpg')).convert('RGB')
-p.thumbnail((640, 640), Image.LANCZOS)
-p.save('public/profile.webp', 'WEBP', quality=82, method=6)

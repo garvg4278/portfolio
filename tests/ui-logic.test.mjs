@@ -16,8 +16,8 @@ test('theme: toggle flips, label names the action, browser colour matches', () =
   assert.equal(nextTheme('light'), 'dark');
   assert.match(toggleLabel('dark'), /light/);
   assert.match(toggleLabel('light'), /dark/);
-  assert.equal(themeColor('dark'), '#000000');
-  assert.equal(themeColor('light'), '#f5eaec');
+  assert.equal(themeColor('dark'), '#080f17');
+  assert.equal(themeColor('light'), '#f3f8fa');
 });
 test('clipboard: uses the async API when it works', async () => {
   let got = '';

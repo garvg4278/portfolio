@@ -14,7 +14,7 @@ const asUrl = (value: string, fallback: string): string => {
   }
 };
 
-const DEFAULT_SITE_URL = 'https://garv-gupta-portfolio.bytexl.live';
+const DEFAULT_SITE_URL = 'https://garv-gupta-portfolio.pages.dev';
 
 export const env = {
   /** Canonical origin, used for canonical links, Open Graph tags and the sitemap. */

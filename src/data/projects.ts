@@ -127,7 +127,7 @@ export const projects: Project[] = [
       'This site, packaged as an nginx container image. GitHub Actions checks it on every push, smoke-tests the image and publishes versioned tags to GitHub Container Registry.',
     stack: ['Astro', 'Three.js', 'Docker', 'nginx', 'GitHub Actions', 'GHCR'],
     repo: 'https://github.com/garvg4278/portfolio',
-    live: 'https://garv-gupta-portfolio.bytexl.live',
+    live: 'https://garv-gupta-portfolio.pages.dev',
     snippets: [{ title: 'Run the published image', code: 'docker run -p 8080:80 ghcr.io/garvg4278/garv-portfolio:latest' }],
     flow: {
       title: 'From commit to container image',

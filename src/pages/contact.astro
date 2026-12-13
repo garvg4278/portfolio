@@ -5,12 +5,12 @@ import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
 import CopyButton from '../components/CopyButton.astro';
 ---
-<Base title="Contact" path="/contact/" description="Contact Garv Gupta about entry-level DevOps, cloud and backend engineering roles, internships and collaboration.">
+<Base title="Contact" path="/contact/" description="Contact Garv Gupta about DevOps, cloud engineering and collaboration.">
   <section class="page-head">
     <div class="container ch">
       <div>
         <h1>Contact</h1>
-        <p class="lead">I am looking for entry-level DevOps, cloud and backend engineering roles and internships. Email is the fastest way to reach me.</p>
+        <p class="lead">Have a question about my work or an idea for a collaboration? Email is the fastest way to reach me.</p>
       </div>
       <div class="scene scene--stage ch__scene" data-theme="dark" data-scene="lattice"><Poster variant="lattice" /></div>
     </div>
@@ -23,10 +23,10 @@ import CopyButton from '../components/CopyButton.astro';
         <li><span class="mono dim">LinkedIn</span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/garv-gupta<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><span class="mono dim">GitHub</span><a href={site.github} target="_blank" rel="noopener noreferrer">github.com/garvg4278<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><span class="mono dim">Resume</span><a href={site.resume} download>Download PDF</a></li>
-        <li><span class="mono dim">Location</span><span>{site.location}. {site.relocation}</span></li>
+        <li><span class="mono dim">Location</span><span>{site.location}</span></li>
       </ul>
       <div class="prose">
-        <p>Open to DevOps internships and entry-level roles, backend engineering roles, open-source collaboration and freelance projects. If you are building something where deployment quality and reliability matter, write to me with a line or two about the team and the role.</p>
+        <p>I’d love to hear how your team handles deployment and reliability. Tell me what you’re building and where you’re getting stuck.</p>
       </div>
     </div>
     <ContactForm />

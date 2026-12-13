@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import FlowThumb from '../components/FlowThumb.astro';
@@ -18,13 +19,15 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   description: site.description,
+  jobTitle: 'Graduate Engineer Trainee',
+  worksFor: { '@type': 'Organization', name: 'Wipro Limited' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Chandigarh University' },
   sameAs: [site.github, site.linkedin],
 };
 const tints = ['var(--surface-1)', 'color-mix(in srgb, var(--accent-2) 24%, var(--bg))', 'var(--surface-2)'];
 ---
-<Base title="Garv Gupta | DevOps & Cloud Engineering Graduate" path="/" jsonLd={jsonLd}>
-  <Hero />
+<Base title="Garv Gupta | Graduate Engineer Trainee at Wipro Limited" path="/" jsonLd={jsonLd}>
+  <Intro />
 
   <section class="section" aria-labelledby="direction">
     <div class="container direction">
@@ -32,11 +35,11 @@ const tints = ['var(--surface-1)', 'color-mix(in srgb, var(--accent-2) 24%, var(
         <h2 id="direction">I build the path software takes to production.</h2>
       </div>
       <div class="direction__body" data-reveal>
-        <p class="lead">Linux, containers, CI/CD and automation are the parts of a system I want to own: the steps between a commit and a running service. I am looking for entry-level DevOps, cloud and backend engineering roles on teams that care about deployment quality.</p>
+        <p class="lead">I joined Wipro Limited as a Graduate Engineer Trainee (GET) on 20 November 2026. In my own projects, I focus on what happens after a commit, from testing a change to checking that the deployed service is healthy.</p>
         <dl class="facts">
           <div><dt>Degree</dt><dd>B.E. Computer Science Engineering, Chandigarh University, 2026. CGPA 7.68/10</dd></div>
           <div><dt>Focus</dt><dd>Linux, Docker, GitHub Actions, AWS fundamentals, Bash and Python automation</dd></div>
-          <div><dt>Looking for</dt><dd>Entry-level DevOps, cloud and backend roles, and internships. Willing to work from the office in Gurgaon</dd></div>
+          <div><dt>Based in</dt><dd>Gurugram, Haryana</dd></div>
         </dl>
       </div>
     </div>
@@ -68,6 +71,7 @@ const tints = ['var(--surface-1)', 'color-mix(in srgb, var(--accent-2) 24%, var(
     </div>
   </section>
 
+  <Hero />
   <section class="section" aria-labelledby="skills">
     <div class="container">
       <SectionHeading id="skills" title="Technical skills" lead="What I have used in projects I built. The full map separates hands-on work from working knowledge and from what I am still learning." />
@@ -134,7 +138,7 @@ const tints = ['var(--surface-1)', 'color-mix(in srgb, var(--accent-2) 24%, var(
 
   <section class="section cta" aria-labelledby="cta">
     <div class="container cta__inner" data-reveal>
-      <h2 id="cta">Hiring for a DevOps, cloud or backend role? Let us talk.</h2>
+      <h2 id="cta">Have a project in mind? Let’s talk.</h2>
       <div class="cta__actions">
         <a class="btn" href={`mailto:${site.email}`}>Email me</a>
         <a class="btn btn--ghost" href="/contact/">Contact page</a>

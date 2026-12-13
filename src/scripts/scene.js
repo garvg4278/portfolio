@@ -9,7 +9,7 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { qualityFor, isSoftwareRenderer, forcedByUrl } from '../lib/scene-config.js';
 
-const PAL = { black: 0x000000, aubergine: 0x502f4c, purple: 0x70587c, lavender: 0xc8b8db, porcelain: 0xf5eaec };
+const PAL = { black: 0x080f17, aubergine: 0x105755, purple: 0x288b86, lavender: 0x62efd1, porcelain: 0xf3f8fa };
 const clamp = MathUtils.clamp;
 const lerp = MathUtils.lerp;
 
@@ -82,7 +82,7 @@ export function mountScene(container, opts = {}) {
       return null;
     }
   } catch { /* if the check itself fails, carry on with WebGL */ }
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(0x080f17, 0);
   let dprCap = quality.dprCap;
   const setSize = () => {
     const w = container.clientWidth || 1;
@@ -125,7 +125,7 @@ export function mountScene(container, opts = {}) {
       const s = 1 - i * 0.07;
       const geo = track(new BoxGeometry(2.9 * s, 0.17, 2.9 * s));
       const mat = track(new MeshPhysicalMaterial({
-        color: 0x4a2a46, metalness: 0.35, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3,
+        color: 0x185659, metalness: 0.35, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3,
         emissive: PAL.purple, emissiveIntensity: 0.05,
       }));
       const m = new Mesh(geo, mat);
@@ -305,7 +305,7 @@ export function mountScene(container, opts = {}) {
     const edgeGeo = track(new EdgesGeometry(new BoxGeometry(0.62, 0.62, 0.62)));
     const boxGeo = track(new BoxGeometry(0.62, 0.62, 0.62));
     for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 2; z++) {
-      const mat = track(new MeshStandardMaterial({ color: 0x3a2037, metalness: 0.4, roughness: 0.45, emissive: PAL.lavender, emissiveIntensity: 0.04 }));
+      const mat = track(new MeshStandardMaterial({ color: 0x103644, metalness: 0.4, roughness: 0.45, emissive: PAL.lavender, emissiveIntensity: 0.04 }));
       const m = new Mesh(boxGeo, mat);
       const e = new LineSegments(edgeGeo, track(new LineBasicMaterial({ color: PAL.lavender, transparent: true, opacity: 0.45 })));
       m.add(e);

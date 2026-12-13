@@ -6,8 +6,8 @@ const { nodes, edges, bw, bh, width: W, height: H } = layoutFlow(steps.map((s) =
 ---
 <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMidYMid meet" class="ft">
   <defs>
-    <pattern id={`${uid}-g`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#C8B8DB" stroke-opacity=".07"/></pattern>
-    <marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#C8B8DB" fill-opacity=".8"/></marker>
+    <pattern id={`${uid}-g`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#62efd1" stroke-opacity=".07"/></pattern>
+    <marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#62efd1" fill-opacity=".8"/></marker>
   </defs>
   <rect width={W} height={H} fill={`url(#${uid}-g)`} />
   {edges.map((e) => <path d={e.d} class="edge" marker-end={`url(#${uid}-a)`} />)}

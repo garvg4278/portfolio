@@ -1,5 +1,4 @@
 """Generates public/resume/Garv_Gupta_Resume.pdf from facts already on the site.
-This is a starter resume. Replace the PDF with your own if you keep a different master copy.
 Run: python3 scripts/build-resume.py
 """
 from reportlab.lib.pagesizes import A4
@@ -8,8 +7,8 @@ from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable, Table, TableStyle
 
-AUB = colors.HexColor('#502F4C'); INK = colors.HexColor('#1a1218'); DIM = colors.HexColor('#5a4d58')
-base = ParagraphStyle('b', fontName='Helvetica', fontSize=8.5, leading=10.7, textColor=INK)
+AUB = colors.HexColor('#105755'); INK = colors.HexColor('#081520'); DIM = colors.HexColor('#42565e')
+base = ParagraphStyle('b', fontName='Helvetica', fontSize=9, leading=11.6, textColor=INK)
 dim = ParagraphStyle('d', parent=base, textColor=DIM)
 name = ParagraphStyle('n', parent=base, fontName='Helvetica-Bold', fontSize=22, leading=26, textColor=INK)
 sub = ParagraphStyle('s', parent=base, fontSize=10.2, leading=14, textColor=AUB, fontName='Helvetica-Bold')
@@ -26,11 +25,11 @@ def row(left, right):
 def bl(t): return Paragraph(t, b, bulletText='\u2022')
 
 s = []
-s += [Paragraph('Garv Gupta', name), Paragraph('DevOps Engineer | Cloud &amp; Automation | CI/CD | Docker', sub), Spacer(1, 3)]
-s += [Paragraph('Agra, Uttar Pradesh &nbsp;|&nbsp; garvg4278@gmail.com &nbsp;|&nbsp; +91 93190 09805 &nbsp;|&nbsp; linkedin.com/in/garv-gupta &nbsp;|&nbsp; github.com/garvg4278 &nbsp;|&nbsp; garv-gupta-portfolio.bytexl.live', dim)]
+s += [Paragraph('Garv Gupta', name), Paragraph('Graduate Engineer Trainee | Wipro Limited | 20 November 2026 - Present', sub), Spacer(1, 3)]
+s += [Paragraph('Gurugram, Haryana &nbsp;|&nbsp; garvg4278@gmail.com &nbsp;|&nbsp; +91 93190 09805 &nbsp;|&nbsp; <link href="https://www.linkedin.com/in/garv-gupta/">LinkedIn</link> &nbsp;|&nbsp; <link href="https://github.com/garvg4278">GitHub</link> &nbsp;|&nbsp; <link href="https://garv-gupta-portfolio.pages.dev/">garv-gupta-portfolio.pages.dev</link>', dim)]
 
 s += sec('Summary')
-s += [Paragraph('Computer Science Engineering graduate (2026) with hands-on project experience in DevOps workflows, CI/CD automation, containerization, deployment environments, Linux fundamentals and Git-based development. Built Dockerized applications with Jenkins and GitHub Actions pipelines, plus database integration, troubleshooting and workflow validation. Foundation in Python, Bash scripting, networking fundamentals, monitoring and logging concepts. Certified in IBM Introduction to DevOps and the AWS Cloud Solutions Architect professional certificate, with a strong interest in cloud infrastructure and infrastructure automation.', base)]
+s += [Paragraph('I build deployment pipelines and containerized web applications. My projects use Jenkins, GitHub Actions and Docker to test changes, package services and check their health after startup.', base)]
 
 s += sec('Skills')
 s += [Paragraph(bold('DevOps and CI/CD: ') + 'Docker, Docker Compose, Jenkins, GitHub Actions, container registries (GHCR, Docker Hub), deployment automation, build validation, health checks.', base),
@@ -50,13 +49,13 @@ s += [row(bold('Sweet Shop Management System') + ' - Dockerized inventory and wo
       Paragraph('<i>Docker, Node.js, TypeScript, Prisma, SQLite, React, Jest, Jenkins</i>', dim),
       bl('Containerized backend and frontend, with dev and prod Compose files and a Jenkins pipeline that pushes versioned images to Docker Hub.'),
       bl('Implemented JWT role-based access and request-approval workflows; wrote 24 Jest tests; validated APIs and debugged integration issues.')]
-s += [row(bold('Market Data Validation and Reconciliation System (asset management)'), 'Completed'),
-      Paragraph('<i>Python, SQL, PostgreSQL</i>', dim),
-      bl('Automated validation, processing and reconciliation of structured financial datasets; analysed inconsistencies with SQL and root-cause analysis.')]
 s += [row(bold('SSCPrep Platform') + ' - mock-test platform for students (github.com/garvg4278/SSCPrep-Platform)', 'Ongoing'),
       Paragraph('<i>Next.js, Prisma, PostgreSQL, GitHub Actions, Docker, Grype, GHCR</i>', dim),
-      bl('Built for students and improved continuously. CI/CD with tests, npm audit, gitleaks, SBOM, Grype, GHCR publishing and Vercel deployment.')]
+      bl('Implemented timed exams, scoring and private reports. Added five automated tests for scoring edge cases and structured text uploads.')]
 
+s += [row(bold('Portfolio') + ' - Cloudflare Pages and Docker (github.com/garvg4278/portfolio)', 'Maintained'),
+      Paragraph('<i>Astro, TypeScript, GitHub Actions, nginx, Docker</i>', dim),
+      bl('Built a static portfolio with 12 project case studies. Automated internal link validation, browser checks and container smoke tests.')]
 s += sec('Certifications')
 certs = [
  ('AWS Cloud Solutions Architect (Professional Certificate, Coursera)', 'Feb 2026'),
@@ -69,10 +68,6 @@ for l, r in certs: s.append(row(l, r))
 
 s += sec('Education')
 s += [row(bold('B.E. in Computer Science and Engineering') + ', Chandigarh University, Mohali. CGPA 7.68/10', '2022 - 2026')]
-
-s += sec('Additional information')
-s += [bl('Comfortable in Linux-based environments and troubleshooting deployment issues. Currently expanding knowledge of AWS, Kubernetes and Terraform.'),
-      bl('Willing to work from the office in Gurgaon.')]
 
 doc = SimpleDocTemplate('public/resume/Garv_Gupta_Resume.pdf', pagesize=A4, leftMargin=15*mm, rightMargin=15*mm, topMargin=9*mm, bottomMargin=8*mm,
                         title='Garv Gupta - Resume', author='Garv Gupta')
