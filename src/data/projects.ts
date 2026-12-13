@@ -1,17 +1,18 @@
 // Project content. Pure data: no logic here (helpers live in src/lib/projects.js).
-// Every claim below was checked against the project's repository or the supplied source.
 // Add `repo` / `live` only with real URLs. Sections render only when their field is present.
 import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
     slug: 'shipforge',
+    evidence: { label: 'Inspect the health checks', url: 'https://github.com/garvg4278/shipforge/blob/main/backend/scripts/health_check.py' },
+    results: ['One Python command checks configuration, service health, authentication reachability, 404 responses and latency. It returns a nonzero exit code when a required check fails.'],
     name: 'ShipForge',
     category: 'DevOps & Cloud',
     status: 'Completed',
     featured: true,
     summary:
-      'Logistics platform where users create and track shipments and admins manage status. Multi-stage Docker images, a Jenkins pipeline and a Python health check.',
+      'I packaged a shipment tracking app as two Docker images. Jenkins builds both, then checks the running application against PostgreSQL.',
     stack: ['Next.js 16', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Docker Compose', 'Jenkins', 'Python'],
     repo: 'https://github.com/garvg4278/shipforge',
     snippets: [{ title: 'Start the full stack', code: 'docker compose up -d' }],
@@ -66,12 +67,14 @@ export const projects: Project[] = [
   },
   {
     slug: 'sscprep-platform',
+    evidence: { label: 'Read the test cases', url: 'https://github.com/garvg4278/SSCPrep-Platform/tree/main/tests' },
+    results: ['Five tests exercise blank, perfect and negative scores, plus valid and malformed question imports.'],
     name: 'SSCPrep Platform',
     category: 'DevOps & Cloud',
     status: 'In progress',
     featured: true,
     summary:
-      'Mock-test platform for eight SSC exams, built for students and always evolving. Timed sections, analytics, an admin panel and a pipeline with secret scanning, SBOM and Grype.',
+      'I built a timed mock exam platform for eight SSC exams. Students can refresh without losing progress and review their marks by section.',
     stack: ['Next.js 14', 'TypeScript', 'PostgreSQL', 'Prisma', 'Zustand', 'Upstash Redis', 'GitHub Actions', 'Grype', 'GHCR', 'Vercel'],
     repo: 'https://github.com/garvg4278/SSCPrep-Platform',
     flow: {
@@ -111,7 +114,7 @@ export const projects: Project[] = [
     ],
     verification: [
       'CI runs prisma validate, lint, type-check, the test suite and a production build.',
-      'Dependency audit, gitleaks and Grype run in the pipeline.',
+      'The pipeline runs npm audit and gitleaks. Grype reports its findings without blocking the build.',
     ],
     limitations: [
       'Automated tests cover the paper-parsing and analytics modules only.',
@@ -123,53 +126,52 @@ export const projects: Project[] = [
     category: 'DevOps & Cloud',
     status: 'Completed',
     featured: true,
-    summary:
-      'This site, packaged as an nginx container image. GitHub Actions checks it on every push, smoke-tests the image and publishes versioned tags to GitHub Container Registry.',
-    stack: ['Astro', 'Three.js', 'Docker', 'nginx', 'GitHub Actions', 'GHCR'],
+    summary: 'I deliver this site through Cloudflare Pages and test a second way to run it locally using Docker and nginx.',
+    stack: ['Astro', 'Three.js', 'Cloudflare Pages', 'Docker', 'nginx', 'GitHub Actions'],
     repo: 'https://github.com/garvg4278/portfolio',
-    live: 'https://garv-gupta-portfolio.pages.dev',
-    snippets: [{ title: 'Run the published image', code: 'docker run -p 8080:80 ghcr.io/garvg4278/garv-portfolio:latest' }],
+    live: 'https://garv-gupta-portfolio.pages.dev/',
+    evidence: { label: 'Inspect CI runs', url: 'https://github.com/garvg4278/portfolio/actions/workflows/docker-ci.yml' },
+    snippets: [{ title: 'Build and serve locally from the repository root', code: 'docker build -t garv-portfolio . && docker run --rm -p 127.0.0.1:8080:80 garv-portfolio' }],
     flow: {
-      title: 'From commit to container image',
+      title: 'Continuous integration',
       steps: [
-        { label: 'Push to main', detail: 'A commit on main starts the workflow. It can also be started by hand with workflow_dispatch.' },
-        { label: 'Check', detail: 'npm ci, lint, type-check, unit tests, a production build, then a link check over every generated page. Any failure stops the pipeline.' },
-        { label: 'Build image', detail: 'A multi-stage Dockerfile: a Node stage builds the static files, and an nginx:alpine stage serves them.' },
-        { label: 'Smoke test', detail: 'The new image is started and curl requests the home page, a project page and the resume PDF.' },
-        { label: 'Publish to GHCR', detail: 'Pushed to ghcr.io/garvg4278/garv-portfolio with two tags: latest and the 7-character commit SHA.' },
+        { label: 'Commit', detail: 'A pull request or a push to the working branch triggers GitHub Actions.' },
+        { label: 'Check and test', detail: 'Linting, Astro type checks and unit tests run before the static build.' },
+        { label: 'Build pages', detail: 'Astro creates HTML and optimized images. A validator follows internal links and anchors.' },
+        { label: 'Browser tests', detail: 'Chromium checks navigation, the portrait, project filtering and keyboard interaction across viewport sizes.' },
+        { label: 'Test nginx', detail: 'A container smoke test requests real pages, checks the résumé and verifies recovery after a restart.' },
       ],
     },
-    problem:
-      'A static site is easy to deploy by hand and just as easy to deploy inconsistently: there is no versioned artifact, no record of which build is live, and no known-good version to return to.',
-    why: 'I wanted a small project where I own the whole path from commit to a versioned container image, using the same pieces a larger service would use.',
-    approach:
-      'The site is built into plain static files, copied into an nginx:alpine image, and published to GHCR by GitHub Actions on every push to main.',
+    extraFlows: [{
+      title: 'Production delivery',
+      steps: [
+        { label: 'Default branch', detail: 'Cloudflare tracks portfolio-astro-v2 through its Git integration.' },
+        { label: 'Static build', detail: 'Cloudflare builds the Astro project independently of the container workflow.' },
+        { label: 'Pages CDN', detail: 'The public pages.dev domain serves the generated files. The version endpoint identifies the deployed revision.' },
+      ],
+    }],
     stackWhy: [
-      { tech: 'Multi-stage Docker build', why: 'Node and the build tooling stay in the first stage. The final image contains only nginx and the built files.' },
-      { tech: 'nginx:alpine', why: 'A small, standard static server. Caching, security headers and redirects live in one config file, nginx.conf.' },
-      { tech: 'GitHub Actions', why: 'The pipeline lives in the same repository as the code, so changes to either are reviewed together.' },
-      { tech: 'GHCR', why: 'The image sits next to the source and is addressable by tag, including the commit SHA.' },
+      { tech: 'Astro', why: 'Static pages keep case studies readable before client scripts finish loading.' },
+      { tech: 'Three.js', why: 'The interactive layers show how tools fit together. The poster and buttons work independently of WebGL.' },
+      { tech: 'Cloudflare Pages', why: 'Each branch can be previewed before its changes reach the public domain.' },
+      { tech: 'Docker and nginx', why: 'A second runtime lets me exercise routing and restarts locally without interrupting production.' },
     ],
+    problem: 'The default branch and the redesign diverged. The live site described an older profile, and a smoke test pointed to a missing project route.',
+    approach: 'I merged both histories, standardized the production URL and added a way to compare the live build with the source commit.',
     contribution: [
-      'Wrote the original Dockerfile and workflow: a single-stage nginx:alpine image, a GHCR login using a personal access token stored as a repository secret, and a push of the latest and short-SHA tags.',
-      'Rebuilt the site in Astro and Three.js in October 2026, with content in data files, shared components and a small logic layer with unit tests.',
-      'Moved the Dockerfile to a multi-stage build and added an nginx configuration: long-lived caching for hashed assets, no-cache for HTML, gzip, security headers, a custom 404 page and redirects from the old URLs.',
-      'Extended the workflow with lint, type-check, tests, a link check and an image smoke test before anything is pushed.',
+      'Added responsive image generation and a static fallback for the interactive Three.js stack.',
+      'Added verification for the live site, internal links, browser interactions and the nginx container.',
     ],
     decisions: [
-      'Kept nginx:alpine on port 80 so the docker run command already documented in the README still works.',
-      'Kept the GHCR login on the existing personal access token (GHCR_PAT) rather than changing registry permissions during the rebuild.',
+      'Cloudflare Pages serves the static site without a running server. Docker provides a reproducible alternative for local testing.',
+      'Container registry publication requires a manual release. CI can test the image without registry credentials.',
     ],
     verification: [
-      'CI runs ESLint, astro check, unit tests, a production build and a check of every internal link, asset and anchor in the generated pages.',
-      'Each image carries the commit SHA as a tag, so a running container can be traced back to a commit.',
+      'Run npm run verify to lint, type-check, test, build and validate internal references.',
+      'Compare /version.json on the live site with the commit in GitHub Actions. The release guide includes recovery steps.',
     ],
-    results: ['Every push to main produces two image tags in GHCR: latest and the short commit SHA.'],
-    limitations: [
-      'The workflow publishes the image. It does not roll the new image out to the host; that step happens outside this repository.',
-      'There are no automated browser or accessibility tests in CI yet.',
-      'The registry login uses a long-lived personal access token instead of the workflow token.',
-    ],
+    results: ['The largest responsive WebP portrait is under 75 KB, down from a 1.23 MB JPEG. Smaller screens can load a 16 KB version.'],
+    limitations: ['Cloudflare and GitHub Actions build independently. A passing CI run alone does not prove which revision is live.'],
   },
   {
     slug: 'sweet-shop-management-system',

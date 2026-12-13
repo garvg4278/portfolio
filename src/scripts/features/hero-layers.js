@@ -19,7 +19,7 @@ export function initHeroLayers() {
     store.subscribe(({ selected, hovered }) => {
       const shown = hovered >= 0 ? hovered : selected;
       buttons.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === selected)); b.dataset.hover = String(k === hovered); });
-      if (shown < 0) { text.textContent = 'Nothing selected yet.'; link.hidden = true; return; }
+      if (shown < 0) { text.textContent = 'Choose a topic to explore the related project.'; link.hidden = true; return; }
       const layer = layers[shown];
       text.replaceChildren();
       const name = document.createElement('strong');

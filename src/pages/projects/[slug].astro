@@ -28,6 +28,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name
       </div>
       <div class="ph__actions">
         {p.repo && <a class="btn" href={p.repo} target="_blank" rel="noopener noreferrer">GitHub repository<span class="sr-only"> (opens in a new tab)</span></a>}
+        {p.evidence && <a class="btn btn--ghost" href={p.evidence.url}>{p.evidence.label} ↗</a>}
         {p.live && <a class="btn btn--ghost" href={p.live} target="_blank" rel="noopener noreferrer">Live site<span class="sr-only"> (opens in a new tab)</span></a>}
         {!p.repo && !p.live && <a class="btn btn--ghost" href="/contact/">Ask about this project</a>}
       </div>

@@ -1,5 +1,4 @@
 // Credentials shown on the site: only those that support DevOps, cloud, SQL, cybersecurity and software engineering.
-// Verification URLs for AWS, Google, Meta and HackerRank are the links supplied by Garv; the rest were read from the certificates.
 import type { CredType, Credential } from '../types';
 
 const cr = (p: string) => `https://coursera.org/verify/${p}`;
@@ -39,7 +38,7 @@ export const credentials: Credential[] = [
     type: 'Professional certificate',
     area: 'Security',
     covers: 'Eight courses covering Linux, SQL, Python, SIEM tools, intrusion detection, risk and incident response.',
-    verifyUrl: 'https://www.coursera.org/account/accomplishments/specialization/ULL6I7CMIE9I',
+    verifyUrl: 'https://www.coursera.org/verify/specialization/ULL6I7CMIE9I',
     group: 'cloud-security',
   },
   {

@@ -2,10 +2,10 @@
 export const qualities = [
   {
     title: 'Turns repeated work into scripts and pipelines',
-    short: 'A multi-step user onboarding became one command. Pipelines build, check and publish images on every push.',
+    short: 'I script repeatable tasks, from Linux account creation to container health checks.',
     evidence: [
       { text: 'The Linux user-creation script turns several manual steps into one command, with a check after each step.', href: '/projects/linux-user-management/' },
-      { text: 'ShipForge and this portfolio each have a pipeline that builds, checks and publishes versioned container images.', href: '/projects/shipforge/' },
+      { text: 'The ShipForge Jenkins pipeline builds two container images and runs a Python health check against the stack.', href: '/projects/shipforge/' },
     ],
   },
   {
@@ -26,7 +26,7 @@ export const qualities = [
     ],
   },
   {
-    title: 'Designs access and failure in early',
+    title: 'Plans for failure and access control',
     short: 'Role checks live on the API, and pipelines scan for secrets and known vulnerabilities.',
     evidence: [
       { text: 'ShipForge and the Sweet Shop system enforce admin and user roles on the API, not only in the interface.', href: '/projects/shipforge/' },

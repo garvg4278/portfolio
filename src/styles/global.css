@@ -55,7 +55,7 @@
   --line-strong: color-mix(in srgb, var(--lavender) 38%, transparent);
   --text: var(--fg);
   --text-dim: color-mix(in srgb, var(--fg) 74%, transparent);
-  --text-faint: color-mix(in srgb, var(--fg) 56%, transparent);
+  --text-faint: color-mix(in srgb, var(--fg) 66%, transparent);
   --shadow-layer: 0 1px 0 color-mix(in srgb, var(--accent) 10%, transparent) inset, 0 24px 48px -24px #000;
 }
 :root[data-theme='light'] {
@@ -70,7 +70,7 @@
   --line-strong: color-mix(in srgb, var(--aubergine) 44%, transparent);
   --text: var(--fg);
   --text-dim: color-mix(in srgb, var(--fg) 76%, transparent);
-  --text-faint: color-mix(in srgb, var(--fg) 60%, transparent);
+  --text-faint: color-mix(in srgb, var(--fg) 72%, transparent);
   --shadow-layer: 0 1px 0 color-mix(in srgb, var(--bg) 60%, transparent) inset, 0 24px 48px -28px color-mix(in srgb, var(--aubergine) 55%, transparent);
 }
 

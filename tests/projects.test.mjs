@@ -41,6 +41,12 @@ test('exactly three featured projects, all with a repository', () => {
   assert.equal(f.length, 3);
   for (const p of f) assert.ok(p.repo, p.slug);
 });
+test('featured projects include a result and a public source for verification', () => {
+  for (const p of featuredProjects(projects)) {
+    assert.ok(p.results?.[0], p.slug);
+    assert.ok(p.evidence?.url.startsWith(p.repo + '/'), p.slug);
+  }
+});
 test('no placeholder or planning text in project content', () => {
   const text = JSON.stringify(projects);
   assert.doesNotMatch(text, /lorem|TODO|TBD|placeholder|YOUR_/i);

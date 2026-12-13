@@ -433,7 +433,8 @@ export function mountScene(container, opts = {}) {
   const onScroll = () => {
     if (!opts.scrollLinked) return;
     const h = container.clientHeight || 1;
-    state.scroll = clamp(scrollY / h, 0, 1);
+    // Fade only as this section leaves the viewport, regardless of earlier sections.
+    state.scroll = reduced ? 0 : clamp(-container.getBoundingClientRect().top / h, 0, 1);
     container.style.setProperty('--p', state.scroll.toFixed(3));
     requestRender();
   };
@@ -460,6 +461,6 @@ export function mountScene(container, opts = {}) {
   canvas.classList.add('is-ready');
   opts.onReady && opts.onReady();
   start();
-  addEventListener('pagehide', () => api.dispose(), { once: true });
+  addEventListener('pagehide', (event) => { if (!event.persisted) api.dispose(); });
   return api;
 }

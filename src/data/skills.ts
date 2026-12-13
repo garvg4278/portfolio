@@ -21,10 +21,10 @@ export const skillGroups: SkillGroup[] = [
       { name: 'nginx', level: 'hands-on', note: 'Serving static builds with caching, security headers and redirects.', projects: ['containerized-portfolio', 'sweet-shop-management-system'] },
       { name: 'Linux administration', level: 'hands-on', note: 'Users, groups, permissions, SSH and log handling.', projects: ['linux-user-management', 'linux-admin-scripts'] },
       { name: 'Git and GitHub', level: 'hands-on', note: 'Version control across every project.', projects: ['containerized-portfolio'] },
-      { name: 'AWS fundamentals', level: 'working', note: 'Coursework: AWS Cloud Solutions Architect professional certificate. No production AWS deployment is claimed.', credential: 'aws-solutions-architect' },
+      { name: 'AWS fundamentals', level: 'working', note: 'Coursework: AWS Cloud Solutions Architect professional certificate. The recovery lab uses a mock AWS provider.', credential: 'aws-solutions-architect' },
       { name: 'Health checks and troubleshooting', level: 'hands-on', note: 'Container and pipeline health checks, Python health-check script, log and deployment troubleshooting.', projects: ['shipforge', 'sscprep-platform', 'linux-admin-scripts'] },
       { name: 'Kubernetes and orchestration', level: 'learning', note: 'Pods, services and deployment strategies for multi-service apps.' },
-      { name: 'Terraform and infrastructure as code', level: 'learning', note: 'Provisioning cloud resources from version-controlled definitions.' },
+      { name: 'Terraform and infrastructure as code', level: 'learning', note: 'I modeled S3 versioning, access controls and retention in Terraform and tested the plans with a mock provider. No AWS resources were provisioned.' },
     ],
   },
   {

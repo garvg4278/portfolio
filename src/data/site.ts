@@ -6,7 +6,7 @@ export const site = {
   url: env.siteUrl,
   headline: 'Graduate Engineer Trainee at Wipro Limited',
   intro:
-    'I build deployment pipelines, containerize applications and automate the checks that keep releases reliable.',
+    'I build deployment pipelines and automate health checks so I can catch problems before users do.',
   description:
     'Garv Gupta, Graduate Engineer Trainee at Wipro Limited in Gurugram, Haryana. Explore my DevOps, cloud and backend projects.',
   email: 'garvg4278@gmail.com',

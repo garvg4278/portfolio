@@ -19,6 +19,7 @@ export interface Project {
   summary: string;
   stack: string[];
   featured?: boolean;
+  evidence?: { label: string; url: string };
   repo?: string;
   live?: string;
   flow: Flow;

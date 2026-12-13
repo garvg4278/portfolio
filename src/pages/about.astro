@@ -1,11 +1,13 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/garv.jpg';
 import Base from '../layouts/Base.astro';
 import Poster from '../components/Poster.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { credentials } from '../data/credentials';
 import { qualities } from '../data/about';
 
-const fmt = (c: any) => ({ sort: c.sort, when: c.date, title: c.title, place: c.issuer, href: `/education/#${c.slug}` });
+const fmt = (c: (typeof credentials)[number]) => ({ sort: c.sort, when: c.date, title: c.title, place: c.issuer, href: `/education/#${c.slug}` });
 const certEvents = credentials
   .filter((c) => ['ibm-db-sql', 'ec-council', 'google-cybersecurity', 'ibm-devops', 'aws-solutions-architect'].includes(c.slug))
   .map(fmt);
@@ -16,7 +18,7 @@ const events = [
   ...certEvents,
   { sort: '2026-11', when: '20 November 2026 – Present', title: 'Graduate Engineer Trainee (GET)', place: 'Wipro Limited, Gurugram, Haryana', href: '' },
   { sort: '2026-06', when: '2026', title: 'Graduated, B.E. in Computer Science Engineering', place: 'Chandigarh University', href: '' },
-].sort((a, b) => a.sort.localeCompare(b.sort));
+].sort((a, b) => b.sort.localeCompare(a.sort));
 ---
 <Base title="About" path="/about/" description="Garv Gupta is a Graduate Engineer Trainee at Wipro Limited in Gurugram, Haryana.">
   <section class="page-head">
@@ -32,7 +34,7 @@ const events = [
   <section class="section section--tint">
     <div class="container story">
       <figure class="portrait" data-reveal>
-        <img src="/garv.jpg" width="640" height="640" alt="Garv Gupta in a navy suit and blue tie" decoding="async" />
+        <Image src={portrait} alt="Garv Gupta" width={840} widths={[420, 640, 840]} sizes="(max-width: 760px) 52vw, (max-width: 1340px) 32vw, 420px" format="webp" quality={85} loading="lazy" />
       </figure>
       <div class="story__text">
         <div data-reveal>
@@ -58,13 +60,13 @@ const events = [
         <div data-reveal>
           <h2>How I choose what to build</h2>
           <div class="prose">
-            <p>I keep practising by picking real problems that nobody has solved well, or that carry friction for the people who face them: finance, needless complexity, anything of that kind. SSCPrep is the clearest example. It is built for students to use, so it keeps changing whenever a new need shows up. My other projects are finished; the habit of looking for the next problem is what keeps my skills moving.</p>
+            <p>SSCPrep started with a practical question. What happens if a student refreshes the page halfway through a timed mock exam? I kept the active attempt in session storage so a reload preserves progress, and moved scoring to the server so each attempt follows the same marking rules.</p>
           </div>
         </div>
         <div data-reveal>
           <h2>What I’m exploring</h2>
           <div class="prose">
-            <p>I’m studying Kubernetes and Terraform to learn how to manage deployments and reproduce infrastructure across environments.</p>
+            <p>I’m studying Kubernetes and Terraform. In my <a href="https://github.com/garvg4278/portfolio/tree/portfolio-astro-v2/infra/recovery">release recovery lab</a>, I tested how an S3 archive would retain previous builds using four mocked Terraform plans.</p>
             <p><a class="link-arrow" href="/contact/">Get in touch</a></p>
           </div>
         </div>
@@ -74,7 +76,7 @@ const events = [
 
   <section class="section" id="evidence" aria-labelledby="ev-h">
     <div class="container">
-      <SectionHeading id="ev-h" title="Professional qualities, with evidence" lead="Each one points at something I built or completed, so you can judge it yourself." />
+      <SectionHeading id="ev-h" title="How I work" lead="Examples from my projects and coursework." />
       <div class="evs">
         {qualities.map((q) => (
           <article class="ev" data-reveal>
@@ -109,7 +111,7 @@ const events = [
   .about-scene { aspect-ratio: 1; width: min(100%, 440px); justify-self: end; }
   .story { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
   .portrait { margin: 0; position: sticky; top: calc(var(--nav-h) + 2rem); aspect-ratio: 1; border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; background: var(--aubergine); box-shadow: 10px 10px 0 -1px var(--surface-2), 11px 11px 0 0 var(--line); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
   .story__text { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
   .story__text h2 { font-size: var(--fs-h2); margin-bottom: 1.1rem; }
   .evs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
