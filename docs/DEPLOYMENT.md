@@ -1,44 +1,34 @@
-# Deployment
+# Deployment and recovery
 
-## Finding: the live site is not running the supplied source
+Production is [garv-gupta-portfolio.pages.dev](https://garv-gupta-portfolio.pages.dev/). Cloudflare Pages builds the Astro project from the repository root on **portfolio-astro-v2**, the default and working branch. The build command is `npm run build` and output directory is `dist`. Use Node 22.18 or newer.
 
-Compared on 23 Oct 2026:
+## Branches
 
-| | Live site | Supplied ZIPs (HEAD "Updating Portfolio") |
-| --- | --- | --- |
-| Positioning | Cybersecurity and DevOps | DevOps and Backend Engineer |
-| Status | "7th-semester CSE student" | "Graduating 2026" |
-| Highlights | Secure IoT platform (patent pending) | Inventory system, data validation, CI/CD |
-| `og:url` | `YOUR_DEPLOYED_URL_HERE` | n/a |
-| Footer | 2025 | 2026 |
+- Base changes and pull requests on `portfolio-astro-v2`. Cloudflare builds it independently of GitHub Actions, so run local checks and review the pull request before merging.
+- `main` is a compatibility branch. It receives checks and a Cloudflare branch preview. It is not the release source. To bring it up to date after a verified release, use a fast-forward push from the default branch with `git push origin HEAD:main`. If Git rejects the push, inspect the divergence before proceeding.
+- The legacy `portfolio-preview` branch contained generated files. Publishing build output there triggered an extra Cloudflare source build. The workflow now stores a downloadable `portfolio-dist` artifact for seven days instead. Use Cloudflare branch previews for visual review.
 
-So either the latest commits were never pushed or deployed, or the host does not build from this repository. The repository's workflow only **builds and pushes an image to GHCR**; nothing in it updates a running site. I cannot see how the host (`bytexl.live`) pulls or builds, so I have not verified this and have not deployed anything.
+## Verify a release
 
-## Steps (manual)
+Run these commands from the checked-out revision on the working branch. The live check waits for the deployment, then verifies the sitemap, canonical URLs, profile, résumé file signature and 404 response.
 
-1. Unzip, open the folder (it includes the original `.git` history), then:
-   ```bash
-   git status           # old pages show as deleted, new project files as added
-   git add -A
-   git commit -m "Rebuild portfolio: Astro, Three.js, case studies, hardened nginx image"
-   git push origin main
-   ```
-2. Confirm the **Actions** run passes (check job, then publish job). The `GHCR_PAT` secret must still exist and have `write:packages`.
-3. Confirm the image exists: `ghcr.io/garvg4278/garv-portfolio:latest`.
-4. Point the host at it. Depending on how bytexl.live is set up, either redeploy from the repository (it contains a Dockerfile) or pull `ghcr.io/garvg4278/garv-portfolio:latest` and restart. If the host expects a static folder instead, run `npm ci && npm run build` and upload `dist/`.
-5. Verify the real site:
-   ```bash
-   curl -s https://garv-gupta-portfolio.bytexl.live/ | grep -o "<title>[^<]*"
-   # expect: Garv Gupta | DevOps & Cloud Engineering Graduate
-   curl -sI https://garv-gupta-portfolio.bytexl.live/resume/Garv_Gupta_Resume.pdf | head -1
-   ```
-6. If the host is on a different base URL, change `site.url` in `src/data/site.ts` and the Sitemap line in `public/robots.txt`.
-7. Optional: set `PUBLIC_FORM_ENDPOINT` (see README) to enable direct form submission.
+```sh
+git rev-parse HEAD
+python scripts/check-release.py --revision "$(git rev-parse HEAD)" --wait 420
+python scripts/qa-release.py --url https://garv-gupta-portfolio.pages.dev
+```
 
-## Old URLs
+The quote syntax works in Bash and PowerShell. See [browser setup](TESTING.md). The [version file](https://garv-gupta-portfolio.pages.dev/version.json) records the Cloudflare or Actions source SHA. A plain local build without a supplied revision has a null revision.
 
-`/about.html`, `/projects.html`, `/skills.html`, `/education.html` and `/contact.html` redirect (301) to the new routes in `nginx.conf`. If the host serves the files itself rather than through this nginx config, add equivalent redirects there.
+## Incident response
 
-## Not done
+1. Compare the live revision with the intended commit. Inspect the Cloudflare Pages check and [Actions logs](https://github.com/garvg4278/portfolio/actions/workflows/docker-ci.yml) for that commit. A green build alone cannot confirm the public deployment.
+2. For an urgent rollback, select the last working production deployment in Cloudflare Pages and roll back to it. Verify the restored SHA with the same HTTP check.
+3. Revert the faulty change on a branch off the current default branch, run `npm run verify` and review the diff. Merge the correction so the next build retains the fix.
+4. Recheck production routes, download the résumé and exercise the mobile menu. Record the cause and add a regression check.
 
-The Docker image was not built here (no Docker in the build environment), and nothing was published or deployed. The CI workflow's image smoke test will be its first real run.
+## Optional container delivery
+
+The multi-stage Dockerfile builds Astro in Node and serves only the generated files from nginx. Run `python scripts/check-release.py --image garv-portfolio` after the local Docker build. It starts its own loopback container, checks every canonical route, restarts it and removes that container on exit.
+
+To release an image, run **Portfolio CI** manually on the default branch with **publish_docker** enabled. After the container checks pass it uses the workflow token to push `ghcr.io/garvg4278/garv-portfolio` with the full commit SHA and `latest`. Use the SHA to select a particular image. This does not change Cloudflare production.
