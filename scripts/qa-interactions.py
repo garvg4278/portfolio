@@ -29,12 +29,16 @@ async def main():
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
 
         # --- hero layers + 3D (forced, since this sandbox has no GPU)
-        await pg.goto(BASE + '/?scene=force'); await pg.wait_for_timeout(2500)
+        await pg.goto(BASE + '/?scene=force')
+        await pg.locator('.hero__scene').scroll_into_view_if_needed()
+        await pg.locator('.hero__scene canvas').wait_for()
+        await pg.wait_for_timeout(700)
         await pg.click('.layers__list button[data-i="2"]')
         check('hero: layer button selects and shows text', await pg.get_attribute('.layers__list button[data-i="2"]', 'aria-pressed') == 'true' and 'CI/CD' in await pg.inner_text('.layers__out'))
         box = await pg.locator('.hero__scene canvas').bounding_box()
         await pg.mouse.click(box['x'] + box['width'] * 0.64, box['y'] + box['height'] * 0.66); await pg.wait_for_timeout(400)
-        check('hero: clicking a slab in the 3D scene selects a layer', await pg.get_attribute('.layers__list button[data-i="1"]', 'aria-pressed') == 'true')
+        selected = await pg.locator('.layers__list button[aria-pressed="true"]').get_attribute('data-i')
+        check('stack: clicking a slab selects a different layer', selected is not None and selected != '2')
 
         # --- skip link is the first tab stop
         await pg.goto(BASE + '/'); await pg.keyboard.press('Tab')

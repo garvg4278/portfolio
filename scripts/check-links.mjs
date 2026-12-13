@@ -30,6 +30,9 @@ const external = new Set();
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const refs = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  for (const image of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const item of image[1].split(',')) refs.push(item.trim().split(/\s+/)[0]);
+  }
   for (const ref of refs) {
     if (/^(mailto:|tel:|javascript:|data:)/.test(ref)) continue;
     if (/^https?:\/\//.test(ref)) { external.add(ref); continue; }

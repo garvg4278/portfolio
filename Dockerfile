@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+ARG GITHUB_SHA
 RUN npm run build && npm run check:links
 
 # Stage 2: serve it with nginx (this is the image that gets published)

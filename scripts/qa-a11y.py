@@ -1,5 +1,5 @@
 """Runs axe-core (WCAG 2 A/AA rules, including colour contrast) on every page in both themes.
-Needs: npm i -D axe-core, playwright. Run after `npm run build`:  python3 scripts/qa-a11y.py
+See docs/TESTING.md for browser setup. Run after `npm run build`:  python3 scripts/qa-a11y.py
 Exit code 1 if any violation is found."""
 import os
 import asyncio, functools, http.server, json, pathlib, socketserver, sys, threading
@@ -14,6 +14,9 @@ pages = sorted('/' + p.parent.relative_to(DIST).as_posix().strip('.') + '/' if p
 pages = sorted({p.replace('//', '/') for p in pages})
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    def copyfile(self, source, outputfile):
+        try: super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionError): pass  # page closed during a lazy asset load
     def log_message(self, *a): pass
 
 async def main():

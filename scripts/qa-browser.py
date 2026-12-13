@@ -40,6 +40,8 @@ async def main():
                 pg.on('pageerror', lambda e, errs=errs: errs.append(str(e)))
                 pg.on('requestfailed', lambda r, errs=errs: errs.append('request failed: ' + r.url))
                 await pg.goto(base + path + ('?scene=force' if w in FORCE_3D else ''), wait_until='load')
+                if w in FORCE_3D and path == '/':
+                    await pg.locator('.hero__scene').scroll_into_view_if_needed()
                 await pg.wait_for_timeout(1500 if w in FORCE_3D else 400)
                 over = await pg.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
                 if over > 0: bad(f'{w}px {path}: horizontal overflow {over}px')
